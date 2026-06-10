@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="page">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>Shift</span>
+        <span>Mode</span>
+      </div>
+
+      <a href="home.html">Home</a>
+      <a href="focus.html">Focus</a>
+      <a href="reset.html">Reset</a>
+      <a href="calm.html">Calm</a>
+      <a href="aware.html">Aware</a>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUser"></div>
+
+        <a href="index.html" class="signout">Sign out</a>
+
+        <p>© 2026 Københavns Erhvervsakademi</p>
+      </div>
+    </div>
+
+    <header>
+      <nav class="navbar">
+        <div class="nav-left">
+          <div class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="shift-logo">
+            <span>Shift</span>
+            <span>Mode</span>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shiftToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </nav>
+    </header>
+
+    <main class="reset-page">
+      <header class="reset-hero">
+        <h1>Reset</h1>
+      </header>
+
+      <section class="reset-intro">
+        <div class="reset-card">
+          <h2>Bevidst bevægelse<br />nye retninger</h2>
+          <p>Gentagelser skaber mønstre – også i kroppen. Bevidst bevægelse bryder vaner og åbner for nye mønstre.</p>
+        </div>
+      </section>
+
+      <section class="reset-session">
+        <div class="reset-container">
+        <div class="reset-grid">
+          <!-- LEFT: steps -->
+          <div class="reset-steps">
+            <div class="step active">● 2 MIN RESET</div>
+            <div class="step">● BEVÆGELSE</div>
+            <div class="step">● PAUSE TIPS</div>
+          </div>
+
+          <!-- CENTER: timer -->
+          <div class="reset-center">
+            <div class="timer-circle">
+              <svg width="180" height="180">
+                <circle class="bg" cx="90" cy="90" r="80"></circle>
+                <circle class="progress" cx="90" cy="90" r="80"></circle>
+              </svg>
+
+              <div class="time" id="time">02:00</div>
+            </div>
+
+            <p>Stræk kroppen.<br />Ryst hænderne</p>
+
+            <button id="startBtn">Start →</button>
+          </div>
+
+          <!-- RIGHT: body -->
+          <div class="reset-body">
+            <img src="img/resetbody.webp" alt="body" />
+          </div>
+        </div>
+      </section>
+
+    <section class="reset-video">
+
+  <div class="video-wrapper">
+    <iframe 
+      src="https://www.youtube.com/embed/VW2VScHV7b4"
+      frameborder="0"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+</section>
+
+      <section class="reset-info">
+        
+        <p>Embodied cognition
+          Krop og hjerne hænger sammen <br /> tag en pause fra skærmen!
+        </p>
+      </section>
+      
+      <section class="reset-community">
+        
+        <h2>Community</h2>
+        
+        <p>
+          Del erfaringer om digital balance. Her viser vi vores ansigt.<br /> ingen likes. Ingen algoritmer. Kun ærlige oplevelser.
+        </p>
+        
+        <div class="community-box">
+  <img src="img/iphonescreen.webp" alt="screen">
+
+ <button id="faceBtn" class="face-btn">
+  <svg viewBox="0 0 24 24" width="40" height="40">
+    <path fill="currentColor" d="M12 1C6.48 1 2 5.48 2 11v2c0 5.52 4.48 10 10 10s10-4.48 10-10v-2c0-5.52-4.48-10-10-10zm0 2c4.42 0 8 3.58 8 8v2c0 4.42-3.58 8-8 8s-8-3.58-8-8v-2c0-4.42 3.58-8 8-8zm-4 6h2v2H8V9zm6 0h2v2h-2V9zm-6 6h8v2H8v-2z"/>
+  </svg>
+</button>
+
+    <div class="camera-wrapper">
+    <video id="camera" autoplay playsinline></video>
+    <div class="scan-line"></div>
+    <p id="accessText" style="display:none; color:#7affc7; margin-top:1rem;">
+  Access granted ✓
+</p>
+  </div>
+
+</div>
+
+</section>
+    </main>
+
+    <script>
+       function logout() {
+    localStorage.removeItem("username");
+    window.location.href = "index.html";
+  }
+
+  const user = localStorage.getItem("username");
+
+  if (!user) {
+    window.location.href = "index.html";
+  }
+
+  const username = localStorage.getItem("username");
+
+  const welcome = document.getElementById("welcome");
+  if (username && welcome) {
+    welcome.innerText = "Hej " + username;
+  }
+
+  const sidebarUser = document.getElementById("sidebarUser");
+  if (username && sidebarUser) {
+    sidebarUser.innerText = "Hej " + username;
+  }
+
+  const toggle = document.getElementById("shiftToggle");
+  if (toggle) {
+    toggle.addEventListener("change", function () {
+      document.body.classList.toggle("shift-mode");
+    });
+  }
+
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.getElementById("sidebar");
+  if (menuBtn && sidebar) {
+    menuBtn.addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+      menuBtn.classList.toggle("open");
+    });
+  }
+
+  // TIMER
+  const startBtn = document.getElementById("startBtn");
+  const timeEl = document.getElementById("time");
+  const progress = document.querySelector(".progress");
+
+  let duration = 120;
+  let timeLeft = duration;
+  let interval;
+
+  const circumference = 502;
+
+  if (startBtn) {
+    startBtn.addEventListener("click", () => {
+      if (interval) return;
+
+      interval = setInterval(() => {
+        timeLeft--;
+
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+
+        timeEl.textContent = `${min}:${sec < 10 ? "0" : ""}${sec}`;
+
+        let offset = circumference * (1 - timeLeft / duration);
+        progress.style.strokeDashoffset = offset;
+
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          startBtn.textContent = "Done ✓";
+        }
+      }, 1000);
+    });
+  }
+
+  // FACE ID
+const faceBtn = document.getElementById("faceBtn");
+const video = document.getElementById("camera");
+const wrapper = document.querySelector(".camera-wrapper");
+const scanLine = document.querySelector(".scan-line");
+const accessText = document.getElementById("accessText");
+
+faceBtn.addEventListener("click", async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+
+    video.srcObject = stream;
+
+    wrapper.style.display = "block";
+    scanLine.style.display = "block";
+
+    // ⏳ efter 2 sek → "Access granted"
+    setTimeout(() => {
+      scanLine.style.background = "lime";
+      accessText.style.display = "block";
+    }, 2000);
+
+    // ⏳ efter 4 sek → gå videre
+    setTimeout(() => {
+      window.location.href = "community.html";
+    }, 4000);
+
+  } catch (err) {
+    console.error(err);
+  }
+});
+</script>
+  </body>
+</html>

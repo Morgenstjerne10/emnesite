@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="page">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>Shift</span>
+        <span>Mode</span>
+      </div>
+
+      <a href="home.html">Home</a>
+      <a href="focus.html">Focus</a>
+      <a href="reset.html">Reset</a>
+      <a href="calm.html">Calm</a>
+      <a href="aware.html">Aware</a>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUser"></div>
+
+        <a href="index.html" class="signout">Sign out</a>
+
+        <p>© 2026 Københavns Erhvervsakademi</p>
+      </div>
+    </div>
+
+    <header>
+      <nav class="navbar">
+        <div class="nav-left">
+          <div class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="shift-logo">
+            <span>Shift</span>
+            <span>Mode</span>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shiftToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </nav>
+    </header>
+
+    <main class="calm-page">
+      <section class="calm-hero">
+        <h1>CALM</h1>
+        <h2>STRESSREDUKTION</h2>
+
+        <img src="img/calm pic.webp" alt="stress" class="calm-image" />
+
+        <div class="calm-box">
+          <p>Temporallappen er afgørende for, hvordan vi oplever og husker verden, og den er et af de primære ofre for kronisk stress.</p>
+        </div>
+        <div class="breathing">
+          <div class="circle"></div>
+          <p id="breathText">Indånd…</p>
+        </div>
+
+        <audio id="calmSound" src="sound/breath.mp3" loop></audio>
+        <button onclick="document.getElementById('calmSound').play()">Start ro</button>
+        <button class="next-btn" onclick="window.location.href = 'reset.html'">Reset igen</button>
+      </section>
+
+      <div>
+        <img src="img/sunset.webp" alt="sunset" class="sunset-image" />
+      </div>
+      <div class="ambient-section">
+        <h3>AMBIENT LYD</h3>
+
+        <div class="sound-grid">
+          <button class="sound-card" data-sound="whales">
+            <span>Whales</span>
+          </button>
+
+          <button class="sound-card" data-sound="ambient">
+            <span>Ambient Meditation</span>
+          </button>
+
+          <button class="sound-card" data-sound="softbird">
+            <span>Soft Birds</span>
+          </button>
+
+          <button class="sound-card" data-sound="flute">
+            <span>Flute & Rain</span>
+          </button>
+        </div>
+
+        <!-- AUDIO -->
+        <audio id="whales" src="sound/matthewmikemusic-whales-singing-in-paradise-146144.mp3" loop></audio>
+        <audio id="ambient" src="sound/quietphase-ambient-meditation-485723.mp3" loop></audio>
+        <audio id="softbird" src="sound/u_svsdvj1jb8-soft-birds-sound-304132.mp3" loop></audio>
+        <audio id="flute" src="sound/wr_ambiance-flute-music-with-rain-ambiance-370521.mp3" loop></audio>
+      </div>
+
+      <section class="sound-info">
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>🌧 Regn</h4>
+            <p>Regnlyde skaber en stabil rytme, som hjælper hjernen med at slappe af og reducere stress.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>🌊 Hav</h4>
+            <p>Bølger aktiverer en meditativ tilstand og kan sænke puls og tankemylder.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>🐋 Hvaler</h4>
+            <p>Dybe frekvenser fra hvallyde kan virke beroligende og skabe en følelse af ro og nærvær.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>🐦 Fugle</h4>
+            <p>Fuglesang forbindes med tryghed og natur, hvilket kan forbedre humør og fokus.</p>
+          </div>
+        </div>
+      </section>
+      <section class="meditation">
+        <h3>Meditation</h3>
+
+        <img src="img/imagemeditation(1).webp" alt="meditation" />
+
+        <button class="meditate-btn" onclick="window.location.href = 'meditation.html'">Try it</button>
+      </section>
+    </main>
+
+    <script>
+      // LOGIN / USER
+      function logout() {
+        localStorage.removeItem("username");
+        window.location.href = "index.html";
+      }
+
+      const user = localStorage.getItem("username");
+
+      if (!user) {
+        window.location.href = "index.html";
+      }
+
+      const username = localStorage.getItem("username");
+
+      const welcome = document.getElementById("welcome");
+      if (username && welcome) {
+        welcome.innerText = "Hej " + username;
+      }
+
+      const sidebarUser = document.getElementById("sidebarUser");
+      if (username && sidebarUser) {
+        sidebarUser.innerText = "Hej " + username;
+      }
+
+      // TOGGLE
+      const toggle = document.getElementById("shiftToggle");
+      if (toggle) {
+        toggle.addEventListener("change", function () {
+          document.body.classList.toggle("shift-mode");
+        });
+      }
+
+      // MENU
+      const menuBtn = document.getElementById("menuBtn");
+      const sidebar = document.getElementById("sidebar");
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", function () {
+          sidebar.classList.toggle("open");
+          menuBtn.classList.toggle("open");
+        });
+      }
+
+      // BREATHING
+      const text = document.getElementById("breathText");
+
+      if (text) {
+        let inhale = true;
+
+        setInterval(() => {
+          text.innerText = inhale ? "Indånd…" : "Udånd…";
+          inhale = !inhale;
+        }, 3000);
+      }
+
+      // 🎧 SOUND SYSTEM (REN VERSION)
+      const buttons = document.querySelectorAll(".sound-card");
+      const sounds = document.querySelectorAll("audio");
+
+      let currentAudio = null;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const soundName = btn.dataset.sound;
+
+          // stop alle lyde
+          sounds.forEach((s) => {
+            s.pause();
+            s.currentTime = 0;
+          });
+
+          // fjern active state
+          buttons.forEach((b) => b.classList.remove("active"));
+
+          // silence
+          if (soundName === "none") {
+            currentAudio = null;
+            return;
+          }
+
+          // find lyd
+          const selectedAudio = document.getElementById(soundName);
+
+          if (selectedAudio) {
+            selectedAudio.volume = 0;
+            selectedAudio.play();
+
+            // fade in 🔥
+            let fade = setInterval(() => {
+              if (selectedAudio.volume < 0.5) {
+                selectedAudio.volume += 0.05;
+              } else {
+                clearInterval(fade);
+              }
+            }, 100);
+
+            currentAudio = selectedAudio;
+            btn.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

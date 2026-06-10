@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="page">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>Shift</span>
+        <span>Mode</span>
+      </div>
+
+      <a href="home.html">Home</a>
+      <a href="focus.html">Focus</a>
+      <a href="reset.html">Reset</a>
+      <a href="calm.html">Calm</a>
+      <a href="aware.html">Aware</a>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUser"></div>
+
+        <a href="index.html" class="signout">Sign out</a>
+
+        <p>© 2026 Københavns Erhvervsakademi</p>
+      </div>
+    </div>
+
+    <header>
+      <nav class="navbar">
+        <div class="nav-left">
+          <div class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="shift-logo">
+            <span>Shift</span>
+            <span>Mode</span>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shiftToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </nav>
+    </header>
+
+    <main class="focus-page">
+      <header class="focus-hero">
+        <h1>Focus</h1>
+        <p>
+          Træn din frontallap <br />
+          Styrk din koncentration
+        </p>
+
+        <section class="focus-menu">
+          <ul>
+            <li>Flow</li>
+            <li>Focus</li>
+             <li>Brainfacts</li>
+            <li>Music</li>
+            <li>Session</li>
+            
+          </ul>
+
+          <div class="brain-card">
+            <img src="img/brain.webp" alt="brain" />
+          </div>
+        </section>
+      </header>
+      <section class="flow-section">
+        <h2>Hvad er flow?</h2>
+
+        <div class="wave-box">
+          <button class="play-btn" id="playWave">▶</button>
+
+          <svg viewBox="0 0 600 120" class="wave-svg">
+            <path id="wavePath" />
+          </svg>
+        </div>
+
+        <p>Når hjernen arbejder i balance.</p>
+        <div class="video-box" id="videoBox">
+          <img src="https://img.youtube.com/vi/znwUCNrjpD4/maxresdefault.jpg" class="video-thumb" />
+<a 
+  class="video-play"
+  href="https://www.youtube.com/watch?v=znwUCNrjpD4"
+  target="_blank"
+>
+▶ Se her
+</a>
+          </div>
+          <section class="focus-transition">
+            <p class="focus-text">FOKUS STARTER I NERVESYSTEMET <br /> Frontallappen spiller en vigtig rolle i at regulere balancen mellem det sympatiske og parasympatiske nervesystem.</p>
+
+            <div class="brain-visual">
+            <img src="img/nervesystem.webp" alt="Det autonome nervesystem illustration" class="focus-image" />
+            </div>
+
+            <h3>Brainfacts</h3>
+  
+<a href="https://www.brainfacts.org/3d-brain" 
+   target="_blank" 
+   class="brainfacts-card">
+
+  <img src="img/brainfacts.png" 
+       alt="Interactive Brain Model"
+       class="brainfacts-image">
+
+</a>
+ <figcaption class="brain-link">
+  
+    Copyright © Society for Neuroscience (2017). 
+    </a>
+  </figcaption>
+
+</figure>
+      </section>
+
+      <section class="focus-content">
+        <!-- hjernen + tekst -->
+      </section>
+
+      <section class="focus-info">
+        <!-- tekst om frontallappen -->
+      </section>
+
+     <section class="focus-session">
+
+  <h2 class="focus-title">Focus Session</h2>
+
+  <div class="timer-wrapper">
+
+    <svg class="timer-ring" width="220" height="220">
+
+      <circle
+        class="timer-bg"
+        cx="110"
+        cy="110"
+        r="100"
+      />
+
+      <circle
+        class="timer-progress"
+        cx="110"
+        cy="110"
+        r="100"
+      />
+
+    </svg>
+
+    <div id="timerDisplay">20:00</div>
+
+  </div>
+
+  <div class="timer-buttons">
+    <button id="startTimer">Start</button>
+    <button id="resetTimer">Reset</button>
+  </div>
+
+  <div class="focus-description">
+    <p>Arbejd fokuseret i 20 minutter uden distraktioner.
+Når opmærksomheden stabiliseres, bliver det lettere at opnå <strong>flow</strong>
+  </p>
+  <p>Flow er en mental tilstand hvor man er fuldstændig opslugt af en aktivitet, og oplever dyb koncentration og engagement.  ￼
+  </p>
+
+<div class="focus-links">
+<a href="https://www.medicalnewstoday.com/articles/flow-state"
+target="_blank" rel="noopener">
+Læs om flow
+</a>
+</div>
+
+<div class="focus-links">
+<a href="https://qbi.uq.edu.au/article/2018/12/how-brain-enables-us-rapidly-focus-attention"
+target="_blank" rel="noopener">
+Hvordan fungerer fokus i hjernen?
+</a>
+
+</div>
+</section>
+    </main>
+
+    <script>
+      function logout() {
+        localStorage.removeItem("username");
+        window.location.href = "index.html";
+      }
+
+      const user = localStorage.getItem("username");
+
+      if (!user) {
+        window.location.href = "index.html";
+      }
+      const username = localStorage.getItem("username");
+
+      const welcome = document.getElementById("welcome");
+
+      if (username && welcome) {
+        welcome.innerText = "Hej " + username;
+      }
+
+      const sidebarUser = document.getElementById("sidebarUser");
+
+      if (username && sidebarUser) {
+        sidebarUser.innerText = "Hej " + username;
+      }
+
+      const toggle = document.getElementById("shiftToggle");
+
+      if (toggle) {
+        toggle.addEventListener("change", function () {
+          document.body.classList.toggle("shift-mode");
+        });
+      }
+
+      const menuBtn = document.getElementById("menuBtn");
+      const sidebar = document.getElementById("sidebar");
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", function () {
+          sidebar.classList.toggle("open");
+          menuBtn.classList.toggle("open");
+        });
+      }
+
+      const wave = document.getElementById("wavePath");
+      const btn = document.getElementById("playWave");
+
+      let playing = false;
+      let t = 0;
+
+      btn.onclick = () => {
+        playing = !playing;
+
+        if (playing) {
+          btn.innerText = "❚❚";
+          animateWave();
+        } else {
+          btn.innerText = "▶";
+        }
+      };
+
+      function animateWave() {
+        if (!playing) return;
+
+        t += 0.05;
+
+        let d = "";
+
+        for (let x = 0; x <= 600; x += 20) {
+          let y = 60 + Math.sin(x * 0.02 + t) * 20;
+
+          d += (x === 0 ? "M" : "L") + x + " " + y + " ";
+        }
+
+        wave.setAttribute("d", d);
+
+        requestAnimationFrame(animateWave);
+      }
+      const box = document.getElementById("videoBox");
+
+      box.addEventListener("click", () => {
+        box.innerHTML = `
+<iframe
+width="100%"
+height="315"
+src="https://www.youtube.com/embed/znwUCNrjpD4?autoplay=1"
+frameborder="0"
+allowfullscreen>
+</iframe>
+`;
+      });
+
+      let totalTime = 20 * 60;
+let time = totalTime;
+let timer;
+
+const display = document.getElementById("timerDisplay");
+const progress = document.querySelector(".timer-progress");
+
+const startBtn = document.getElementById("startTimer");
+const resetBtn = document.getElementById("resetTimer");
+
+const circumference = 2 * Math.PI * 100;
+
+progress.style.strokeDasharray = circumference;
+
+function updateDisplay() {
+
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  display.innerText =
+    minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+  let percent = time / totalTime;
+
+  progress.style.strokeDashoffset =
+    circumference * (1 - percent);
+
+}
+
+startBtn.onclick = () => {
+
+  if (timer) return;
+
+  timer = setInterval(() => {
+
+    time--;
+
+    if (time <= 0) {
+
+      clearInterval(timer);
+      timer = null;
+
+      display.innerText = "Done";
+
+      finishEffect();
+
+      return;
+    }
+
+    updateDisplay();
+
+  }, 1000);
+
+};
+
+resetBtn.onclick = () => {
+
+  clearInterval(timer);
+  timer = null;
+
+  time = totalTime;
+
+  updateDisplay();
+
+};
+
+function finishEffect() {
+
+  /* SOUND */
+
+  const audio = new Audio(
+    "https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"
+  );
+
+  audio.play();
+
+  /* GLOW */
+
+  document.querySelector(".timer-wrapper")
+  .style.boxShadow =
+  "0 0 40px rgba(138,255,123,0.8)";
+
+}
+
+updateDisplay();
+    </script>
+  </body>
+</html>

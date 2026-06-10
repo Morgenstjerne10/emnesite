@@ -1,0 +1,139 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="page">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>Shift</span>
+        <span>Mode</span>
+      </div>
+
+      <a href="home.html">Home</a>
+      <a href="focus.html">Focus</a>
+      <a href="reset.html">Reset</a>
+      <a href="calm.html">Calm</a>
+      <a href="aware.html">Aware</a>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUser"></div>
+
+        <a href="index.html" class="signout">Sign out</a>
+
+        <p>© 2026 Københavns Erhvervsakademi</p>
+      </div>
+    </div>
+
+    <header>
+      <nav class="navbar">
+        <div class="nav-left">
+          <div class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="shift-logo">
+            <span>Shift</span>
+            <span>Mode</span>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shiftToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </nav>
+    </header>
+    <main class="community-page">
+      <section class="community-feed">
+        <h1>Community</h1>
+        <p>Et rum uden likes. Kun ægte refleksion.</p>
+        <div class="faces">
+          <img src="img/unsplash_Z8MesVFSYac.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>Jeg tog en pause i dag og mærkede min krop igen. Det føltes ærligt talt ret vildt.</p>
+        </div>
+        <div class="faces">
+          <img src="img/unsplash_n4KewLKFOZw.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>Prøvede 2 min reset – det hjalp faktisk på mit fokus.</p>
+        </div>
+        <div class="faces">
+          <img src="img/unsplash_fl7bASYZgXo.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>mine øjne er trætte tror vidst jeg skal logge af nu!</p>
+        </div>
+        <div class="faces">
+          <img src="img/unsplash_kY_0Xv0_rNs.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>er der nogen der har erfaringer med yoga?.</p>
+        </div>
+        <div class="faces">
+          <img src="img/unsplash_oVwxjeq8oFk.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>hvem er klar på at game på fredag?</p>
+        </div>
+        <div class="faces">
+          <img src="img/unsplash_yliYi-2s9qg.webp" alt="user" />
+        </div>
+        <div class="post">
+          <p>hvem har læst bogen HjerneRo.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function logout() {
+        localStorage.removeItem("username");
+        window.location.href = "index.html";
+      }
+
+      const user = localStorage.getItem("username");
+
+      if (!user) {
+        window.location.href = "index.html";
+      }
+      const username = localStorage.getItem("username");
+
+      const welcome = document.getElementById("welcome");
+
+      if (username && welcome) {
+        welcome.innerText = "Hej " + username;
+      }
+
+      const sidebarUser = document.getElementById("sidebarUser");
+
+      if (username && sidebarUser) {
+        sidebarUser.innerText = "Hej " + username;
+      }
+
+      const toggle = document.getElementById("shiftToggle");
+
+      if (toggle) {
+        toggle.addEventListener("change", function () {
+          document.body.classList.toggle("shift-mode");
+        });
+      }
+
+      const menuBtn = document.getElementById("menuBtn");
+      const sidebar = document.getElementById("sidebar");
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", function () {
+          sidebar.classList.toggle("open");
+          menuBtn.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

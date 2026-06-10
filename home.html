@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="page">
+       <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>Shift</span>
+        <span>Mode</span>
+      </div>
+
+      <a href="home.html">Home</a>
+      <a href="focus.html">Focus</a>
+      <a href="reset.html">Reset</a>
+      <a href="calm.html">Calm</a>
+      <a href="aware.html">Aware</a>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUser"></div>
+
+        <a href="index.html" class="signout">Sign out</a>
+
+        <p>© 2026 Københavns Erhvervsakademi</p>
+      </div>
+    </div>
+    <header>
+      <nav class="navbar">
+        <div class="nav-left">
+          <div class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="shift-logo">
+            <span>Shift</span>
+            <span>Mode</span>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shiftToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </nav>
+    
+</header>
+    <main class="brain-section">
+      <h1>Hvad har din hjerne brug for lige nu?</h1>
+
+<div class="brain-container">
+
+<a href="focus.html" class="brain-part focus">
+<span>FOCUS</span>
+</a>
+
+<a href="reset.html" class="brain-part reset">
+<span>RESET</span>
+</a>
+
+<a href="calm.html" class="brain-part calm">
+<span>CALM</span>
+</a>
+
+<a href="aware.html" class="brain-part aware">
+<span>AWARE</span>
+</a>
+
+</div>
+  
+    <footer></footer>
+<script>
+function logout(){
+
+  localStorage.removeItem("username");
+
+  window.location.href = "index.html";
+
+}
+
+    const user = localStorage.getItem("username");
+
+if(!user){
+  window.location.href = "index.html";
+}
+    const username = localStorage.getItem("username");
+const welcome = document.getElementById("welcome");
+
+if (username && welcome) {
+  welcome.innerText = "Hej " + username;
+
+}
+const sidebarUser = document.getElementById("sidebarUser");
+
+if (username && sidebarUser) {
+  sidebarUser.innerText = "Hej " + username;
+}
+
+
+      const toggle = document.getElementById("shiftToggle");
+
+      toggle.addEventListener("change", function () {
+        document.body.classList.toggle("shift-mode");
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const sidebar = document.getElementById("sidebar");
+
+      menuBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("open");
+        menuBtn.classList.toggle("open");
+      });
+
+      const loginBtn = document.getElementById("loginBtn");
+      const loginModal = document.getElementById("loginModal");
+
+      loginBtn.addEventListener("click", function () {
+        loginModal.style.display = "flex";
+      });
+      loginModal.addEventListener("click", function (e) {
+        if (e.target === loginModal) {
+          loginModal.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
+
+
+</body>
+</html>
